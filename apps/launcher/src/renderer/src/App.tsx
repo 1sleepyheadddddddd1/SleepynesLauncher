@@ -81,6 +81,18 @@ export interface AppContext {
   update: UpdateStatus | null;
 }
 
+/** Whether Windows is set to show fewer animations; follows the setting while the launcher is open. */
+function useSystemReducedMotion() {
+  const [query] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)'));
+  const [reduced, setReduced] = useState(query.matches);
+  useEffect(() => {
+    const update = () => setReduced(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, [query]);
+  return reduced;
+}
+
 export default function App() {
   const [info, setInfo] = useState<AppInfo | null>(null);
   const [settings, setSettings] = useState<Settings | null>(null);
@@ -91,6 +103,9 @@ export default function App() {
   const [launch, setLaunch] = useState<LaunchStatus>({ state: 'idle', progress: null, error: null, lastExit: null });
   const [logs, setLogs] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [versionsError, setVersionsError] = useState<string | null>(null);
+  const [maximized, setMaximized] = useState(false);
+  const systemReducedMotion = useSystemReducedMotion();
   const [server, setServer] = useState<HostStatus>({ state: 'stopped', logs: [], progress: null, lanAddresses: [] });
   const [bedrockHost, setBedrockHost] = useState<BedrockHostStatus>({ state: 'stopped', logs: [], progress: null, lanAddresses: [], version: null });
   const [diagnosis, setDiagnosis] = useState<'crash' | 'check' | null>(null);
@@ -102,6 +117,11 @@ export default function App() {
   const [bottomSlot, setBottomSlot] = useState<HTMLElement | null>(null);
   const slots = useMemo(() => ({ tabs: tabSlot, bottom: bottomSlot }), [tabSlot, bottomSlot]);
 
+  const loadVersions = useCallback(() => {
+    setVersionsError(null);
+    api.listVersions().then(setVersions, (e) => setVersionsError(cleanError(e)));
+  }, []);
+
   useEffect(() => {
     void api.info().then(setInfo);
     void api.getSettings().then((s) => {
@@ -110,13 +130,14 @@ export default function App() {
     });
     void api.listAccounts().then(setAccounts);
     void api.listMods().then(setMods);
-    api.listVersions().then(setVersions, (e) => setError(`Could not load the version list: ${cleanError(e)}`));
+    loadVersions();
     void api.serverInfo().then((s) => setServer((prev) => ({ ...prev, ...s })));
     void api.bedrockHostInfo().then((s) => setBedrockHost((prev) => ({ ...prev, ...s })));
     void api.updateStatus().then(setUpdate);
     const trim = (prev: string[], line: string) => [...prev.slice(-(maxLines.current - 1)), line];
     const unsubscribers = [
       api.onSettingsChanged(setSettings),
+      api.onMaximized(setMaximized),
       api.onState((state) => setLaunch((prev) => ({ ...prev, state, progress: state === 'preparing' || state === 'starting' ? prev.progress : null }))),
       api.onProgress((progress) => setLaunch((prev) => ({ ...prev, progress }))),
       api.onExited(({ code, outcome }) => setLaunch((prev) => ({ ...prev, lastExit: { code, at: Date.now(), outcome: outcome ?? null } }))),
@@ -135,7 +156,7 @@ export default function App() {
       api.onUpdateStatus(setUpdate),
     ];
     return () => unsubscribers.forEach((off) => off());
-  }, []);
+  }, [loadVersions]);
 
   useEffect(() => {
     if (settings) maxLines.current = settings.consoleLines;
@@ -221,7 +242,7 @@ export default function App() {
 
   return (
     <FrameSlots.Provider value={slots}>
-      <div className="app" data-accent={settings.accent} data-bg={settings.background} data-reduce-motion={settings.reduceMotion ? '' : undefined}>
+      <div className="app" data-accent={settings.accent} data-bg={settings.background} data-reduce-motion={settings.reduceMotion || systemReducedMotion ? '' : undefined}>
         <header className="titlebar">
           <div className="brand">
             <img className="brand-icon" src="./icon.png" alt="" />
@@ -252,6 +273,9 @@ export default function App() {
               <button onClick={() => api.minimize()} aria-label="Minimize">
                 <Icon name="minimize" />
               </button>
+              <button onClick={() => api.toggleMaximize()} aria-label={maximized ? 'Restore' : 'Maximize'}>
+                <Icon name={maximized ? 'restore' : 'maximize'} />
+              </button>
               <button className="close" onClick={() => api.close()} aria-label="Close">
                 <Icon name="close" />
               </button>
@@ -266,6 +290,17 @@ export default function App() {
             {error && (
               <Notice kind="error" className="floating" role="alert" onClose={() => setError(null)}>
                 {error}
+              </Notice>
+            )}
+            {/* Bedrock has no version list, so its side doesn't need one. */}
+            {versionsError && !bedrock && (
+              <Notice kind="error" role="alert" onClose={() => setVersionsError(null)}>
+                Could not load the version list: {versionsError}
+                <div className="row wrap failure-actions">
+                  <button className="btn small-btn" onClick={loadVersions}>
+                    Retry
+                  </button>
+                </div>
               </Notice>
             )}
             {failure && (

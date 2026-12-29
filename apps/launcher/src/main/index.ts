@@ -49,6 +49,9 @@ function createWindow() {
   });
   win.webContents.on('did-finish-load', () => applyPreferences(settings.get()));
   win.once('ready-to-show', () => win?.show());
+  // Also changes without the button: a double-click on the title bar, Win+Up, dragging to the top edge.
+  win.on('maximize', () => win?.webContents.send('window:maximized', true));
+  win.on('unmaximize', () => win?.webContents.send('window:maximized', false));
   win.on('closed', () => {
     win = null;
   });

@@ -4,7 +4,7 @@ import path from 'node:path';
 import type { ChildProcess } from 'node:child_process';
 import { app, dialog, ipcMain, shell, type BrowserWindow } from 'electron';
 import type { z } from 'zod';
-import { IpcInvoke, type IpcEventChannel, type IpcInvokeChannel, type SecurityStatus } from '@sleepynes/shared';
+import { IpcInvoke, IpcSend, type IpcEventChannel, type IpcInvokeChannel, type SecurityStatus } from '@sleepynes/shared';
 import { APP_NAME, MOD_PACK, MS_CLIENT_ID } from '../config';
 import { paths } from '../paths';
 import * as settings from '../settings/store';
@@ -57,12 +57,13 @@ export function registerIpc({ getWindow, dev }: { getWindow: () => BrowserWindow
     });
   }
 
-  for (const channel of ['window:minimize', 'window:close'] as const) {
+  for (const channel of IpcSend) {
     ipcMain.on(channel, (event) => {
       if (!isTrustedUrl(event.senderFrame?.url, dev)) return;
       const win = getWindow();
       if (channel === 'window:minimize') win?.minimize();
-      else win?.close();
+      else if (channel === 'window:toggleMaximize') win?.isMaximized() ? win.unmaximize() : win?.maximize();
+      else if (channel === 'window:close') win?.close();
     });
   }
 

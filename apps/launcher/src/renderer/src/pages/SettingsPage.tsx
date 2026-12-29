@@ -114,7 +114,7 @@ function Appearance({ ctx }: { ctx: AppContext }) {
           </button>
         </div>
       </SettingRow>
-      <SettingRow title="Reduce motion" hint="Turns off animations and transitions">
+      <SettingRow title="Reduce motion" hint="Turns off animations and transitions. Always on when Windows is set to show fewer animations">
         <Switch label="Reduce motion" checked={settings.reduceMotion} onChange={(v) => void updateSettings({ reduceMotion: v })} />
       </SettingRow>
       <SettingRow title="Interface size">
