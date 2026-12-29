@@ -1,0 +1,68 @@
+/* Dialogs: one panel over a flat dark shade. */
+.dialog-shade { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgb(18 18 21 / .72); -webkit-app-region: no-drag; }
+.dialog { display: flex; flex-direction: column; max-width: 100%; max-height: calc(100vh - 40px); }
+.dialog:focus { outline: none; }
+.dialog-head { display: flex; align-items: flex-start; gap: 16px; padding: 16px 16px 12px 18px; }
+.dialog-head h2 { overflow-wrap: anywhere; }
+.dialog-subtitle { margin-top: 4px; overflow-wrap: anywhere; }
+.dialog-body { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 18px 18px; }
+.plan-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; padding: 14px 18px 16px; border-top: 2px solid var(--rule); }
+.dialog-section + .dialog-section { margin-top: 18px; padding-top: 16px; border-top: 2px solid var(--rule); }
+/* Progress and errors stay in view above the buttons, however long the dialog is. */
+.plan-actions > .xp, .plan-actions > .notice { flex: 1 0 100%; margin: 0; }
+.dialog-section h3 { margin-bottom: 8px; }
+
+/* What will change: one line per file */
+.plan-items { list-style: none; margin: 0 0 14px; padding: 0; }
+.plan-items li { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; }
+.plan-items li + li { border-top: 1px solid var(--rule); }
+.plan-items .kind { min-width: 84px; margin-top: 1px; text-align: center; }
+.plan-main { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.plan-safety { margin: 0; }
+.dialog-body > .notice:last-child { margin-bottom: 0; }
+
+/* Account */
+.dropdown { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: 270px; padding: 10px; }
+.dropdown-row { display: flex; align-items: center; gap: 8px; padding: 6px; }
+.dropdown-row.selected { background: var(--server-slot); box-shadow: inset 2px 2px 0 var(--sunk-hi), inset -2px -2px 0 var(--sunk-lo); }
+.dropdown-pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; text-align: left; }
+.dropdown-pick > span:last-child { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.dropdown-pick small { font-size: 14px; }
+.dropdown-row.selected .muted { color: var(--ink); }
+.dropdown .btn { margin-top: 8px; }
+.device-code { text-align: center; }
+.code { padding: 8px 20px; margin: 6px 0; font: 700 28px/1.3 var(--font-mono); background: var(--input); border: 2px solid; border-color: var(--sunk-hi) var(--sunk-lo) var(--sunk-lo) var(--sunk-hi); }
+.code.small-code { padding: 2px 8px; margin: 0 4px; font-size: 15px; }
+
+/* News and other long texts */
+.news-hero { display: block; width: 100%; max-height: 220px; margin-bottom: 12px; object-fit: cover; }
+.news-body { user-select: text; overflow-wrap: anywhere; }
+.news-body h3 { margin: 18px 0 4px; }
+.news-li { position: relative; padding-left: 18px; }
+.news-li::before { content: ''; position: absolute; left: 4px; top: 8px; width: 6px; height: 6px; background: currentColor; }
+
+/* Mod details */
+.project-title { display: flex; align-items: center; gap: 14px; }
+.project-meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 8px; }
+.compat { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.compat.ok { color: var(--ink-good); }
+.compat.no { color: var(--ink-error); }
+.gallery { margin: 16px 0; }
+.gallery img { display: block; width: 100%; height: 280px; object-fit: contain; background: var(--console); }
+.gallery-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; }
+.dialog .tab-row { margin: 16px 0 14px; }
+.version-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 9px 0; }
+.version-row + .version-row { border-top: 1px solid var(--rule); }
+.version-row > span { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+
+/* Diagnosis */
+.finding { padding: 14px 0; border-top: 2px solid var(--rule); }
+.finding:first-child { padding-top: 0; border-top: 0; }
+.finding-head { display: flex; align-items: baseline; gap: 10px; }
+.finding-head b { font-size: 16px; overflow-wrap: anywhere; }
+.finding-actions { margin-top: 10px; }
+.confirm-fix { margin-top: 12px; padding: 10px 12px; border: 2px solid currentColor; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+summary { cursor: pointer; font-weight: 600; }
+.report { margin-top: 14px; padding-top: 12px; border-top: 2px solid var(--rule); }
+.console.report-text { max-height: 220px; margin-bottom: 10px; }

@@ -1,0 +1,39 @@
+/* Profiles: the player on top, then the list of profiles beside the chosen one's settings. */
+.player-card { display: flex; align-items: center; gap: 18px; margin: 14px 0 22px; padding-bottom: 18px; border-bottom: 2px solid var(--rule); }
+.player-card > .btn, .player-card > .avatar { flex-shrink: 0; }
+.player-info { flex: 1; min-width: 0; }
+.player-name { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+.uuid-row { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; }
+.uuid-row code { font-size: 14px; overflow-wrap: anywhere; user-select: text; }
+.player-info p { margin: 2px 0 0; }
+
+.profiles-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-bottom: 14px; }
+.profiles-head h2 { flex: 1; white-space: nowrap; }
+.new-profile { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 14px; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 2px solid var(--rule); }
+.new-profile > :nth-child(n + 3) { align-self: end; }
+.new-profile > .row:last-child { justify-content: flex-end; }
+.profiles-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 28px; align-items: start; }
+
+.profile-card { gap: 8px; }
+.profile-pick { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 12px; text-align: left; }
+.profile-pick > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.profile-pick b { font-size: 16px; }
+.profile-card:hover:not(.selected) b { text-decoration: underline; }
+
+.profile-editor { display: flex; flex-direction: column; gap: 14px; }
+.profile-editor > .setting-row, .profile-editor > .setting-block { margin-top: -14px; }
+.profile-editor > .setting-block { margin-top: -6px; }
+.profile-editor > .setting-row { flex-wrap: wrap; gap: 10px 24px; }
+.profile-editor > .setting-row .setting-text { flex: 1 1 200px; }
+.loader-picker .segmented { flex-wrap: wrap; }
+.loader-picker .segmented button { padding-inline: 11px; }
+
+@media (max-width: 999px) {
+  .profiles-grid { gap: 20px; }
+  .loader-picker .segmented button { padding-inline: 8px; }
+}
+@media (max-width: 819px) {
+  .profiles-grid, .new-profile { grid-template-columns: minmax(0, 1fr); }
+  .player-card { flex-wrap: wrap; align-items: flex-start; }
+  .player-info { flex-basis: 260px; }
+}

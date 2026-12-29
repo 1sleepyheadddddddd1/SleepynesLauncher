@@ -1,0 +1,75 @@
+/* The frame around every screen: wall, title bar, side menu, panel, and Home's bottom bar. */
+.app {
+  --bar: 68px; --menu: 206px; --edge-gap: 28px; --gap: 26px; --bottom-gap: 24px;
+  position: relative; height: 100%; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--wall) url('../assets/wall.svg') 0 0 / 320px 160px;
+}
+.app[data-bg='off'] { background: var(--wall); }
+.splash { display: grid; place-items: center; height: 100%; }
+
+/* ── Title bar: its empty area drags the window ── */
+.titlebar {
+  height: var(--bar); flex-shrink: 0; display: flex; align-items: center; gap: 26px; padding: 0 8px 0 var(--edge-gap);
+  -webkit-app-region: drag;
+}
+.brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; font: 36px/1 var(--font-pixel); text-shadow: 3px 3px 0 var(--outline); }
+.brand-icon { width: 32px; height: 32px; }
+.brand span { margin-top: -4px; }
+.edition-switch { flex-shrink: 0; -webkit-app-region: no-drag; }
+.edition-switch button { min-height: 32px; }
+.titlebar-right { display: flex; align-items: center; justify-content: flex-end; gap: 14px; height: 100%; min-width: 0; margin-left: auto; -webkit-app-region: no-drag; }
+.titlebar-right .update-pill { flex-shrink: 0; }
+.window-controls { display: flex; flex-shrink: 0; height: 100%; }
+.window-controls button { display: grid; place-items: center; width: 44px; height: 100%; color: #fff; }
+.window-controls button:hover { background: var(--field); }
+.window-controls .close:hover { background: var(--danger); }
+.window-controls button:focus-visible { outline-offset: -4px; }
+.account-menu { position: relative; min-width: 0; }
+.account-chip { display: flex; align-items: center; gap: 10px; max-width: 100%; min-height: 36px; padding: 4px 10px; font-weight: 700; font-size: 16px; }
+.account-chip:hover, .account-chip[aria-expanded='true'] { background: var(--field); }
+.account-chip:focus-visible { outline-offset: 0; }
+.avatar { position: relative; display: inline-grid; place-items: center; flex-shrink: 0; overflow: hidden; background: var(--slot); }
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.avatar-fallback { color: #fff; font-family: var(--font-pixel); font-weight: 400; line-height: 1; }
+
+/* ── Menu, panel and bottom bar ── */
+.frame {
+  flex: 1; min-height: 0; display: grid; column-gap: var(--gap); padding: 2px var(--edge-gap) var(--bottom-gap);
+  grid-template-columns: var(--menu) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.nav { grid-column: 1; grid-row: 1 / 3; display: flex; flex-direction: column; gap: 12px; }
+.nav .btn { min-height: 45px; font-size: 26px; }
+.content { grid-column: 2; grid-row: 2; min-width: 0; overflow-y: auto; padding: 20px 18px 22px; }
+.bottom-bar { grid-column: 1 / -1; grid-row: 3; margin-top: var(--gap); min-width: 0; }
+.tab-slot:empty, .bottom-bar:empty { display: none; }
+
+/* Page tabs stand on the panel's top edge; the current one opens into the panel. */
+.tab-slot { grid-column: 2; grid-row: 1; position: relative; z-index: 1; padding: 0 14px 2px; }
+.tab-slot .tab-row { align-items: flex-end; gap: 6px 8px; }
+.tab-slot .tab-row button { min-height: 38px; font-size: 26px; }
+/* Its outline is two shadows moved up, so there is none under it. */
+.tab-slot .tab-row button[aria-pressed='true'] {
+  min-height: 49px; margin-bottom: -9px; padding-bottom: 15px;
+  box-shadow: inset 4px 4px 0 var(--panel-hi), inset -4px 0 0 var(--panel-lo), -2px -2px 0 var(--outline), 2px -2px 0 var(--outline);
+}
+.tab-slot .tab-row button[aria-pressed='true']:focus-visible { outline-color: var(--outline); outline-offset: -8px; }
+
+/* A message that stays in view while the panel scrolls */
+.notice.floating { position: sticky; top: 0; z-index: 5; box-shadow: 0 0 0 4px var(--panel); }
+
+
+/* ── Smaller windows (or a larger interface size) ── */
+@media (max-width: 999px) {
+  .app { --menu: 176px; --edge-gap: 20px; --gap: 20px; --bottom-gap: 20px; }
+  .titlebar { gap: 18px; }
+}
+@media (max-width: 819px) {
+  .brand span { display: none; }
+  .tab-slot .tab-row { gap: 6px 4px; }
+  .tab-slot .tab-row button { padding-inline: 9px; font-size: 23px; }
+}
+@media (max-height: 599px) {
+  .app { --bar: 56px; }
+  .nav { gap: 4px; }
+  .nav .btn { min-height: 34px; padding-block: 0 2px; font-size: 24px; }
+}

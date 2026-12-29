@@ -1,0 +1,27 @@
+{
+  "name": "sleepynes",
+  "private": true,
+  "description": "SleepynesLauncher monorepo: desktop launcher, shared contracts (backend and client mod follow in later stages)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "postinstall": "node node_modules/electron/install.js",
+    "dev": "npm run dev -w @sleepynes/launcher",
+    "build": "npm run build -w @sleepynes/launcher",
+    "start": "npm run start -w @sleepynes/launcher",
+    "dist": "npm run dist -w @sleepynes/launcher",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:smoke": "npm run test:smoke -w @sleepynes/launcher",
+    "test:launch": "npm run test:launch -w @sleepynes/launcher"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "electron-winstaller": false
+  },
+  "devDependencies": {
+    "mp4-muxer": "5.2.2"
+  }
+}

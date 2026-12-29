@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# build output
+out/
+release/
+dist/
+*.exe
+
+# secrets: API keys, signing keys and certificates never belong in the repository
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# logs and test leftovers
+*.log
+logs/
+test-results/
+
+# local tool files
+.claude/
+.remember/

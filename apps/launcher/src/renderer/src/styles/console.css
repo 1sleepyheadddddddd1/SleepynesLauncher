@@ -1,0 +1,5 @@
+/* The console fills the panel and scrolls inside itself. */
+.console-page { display: flex; flex-direction: column; gap: 14px; height: 100%; }
+.console-head { display: flex; align-items: center; gap: 12px; }
+.console-head h1 { flex: 1; }
+.console-page > .console { flex: 1; }

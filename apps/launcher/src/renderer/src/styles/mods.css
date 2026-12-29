@@ -1,0 +1,31 @@
+/* Lists of things with a picture: mods, updates, changes, worlds and packs. One row each, a rule between them. */
+.item-row { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 2px solid var(--rule); }
+.item-row:last-child { border-bottom: 0; }
+/* Rows you pick one from (accounts, profiles): the chosen one is sunk in. */
+.account-row, .profile-card { padding: 8px 10px; }
+.item-row.selected { background: var(--server-slot); border-bottom-color: transparent; box-shadow: inset 2px 2px 0 var(--sunk-hi), inset -2px -2px 0 var(--sunk-lo); }
+.item-row.selected .muted { color: var(--ink); }
+.item-main { flex: 1; min-width: 0; }
+.item-main > div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mod-name { font-size: 16px; }
+.mod-name .tag { margin-left: 6px; }
+.item-row > :not(.item-main) { flex-shrink: 0; }
+.item-state { font-weight: 600; color: var(--ink-2); }
+.mod-card { cursor: pointer; }
+.mod-card:hover .mod-name b { text-decoration: underline; }
+.fav-mark { display: inline-block; margin-left: 6px; color: var(--ink-warn); vertical-align: -2px; }
+/* A mod that is off: its picture fades, its text stays readable. */
+.installed-row.disabled .slot > * { opacity: .4; }
+
+.list-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+.list-bar .field-input { width: auto; }
+.list-bar input[type='search'] { flex: 1 1 220px; }
+.list-bar select { flex: 0 1 160px; }
+.list-note { margin: 0 0 10px; }
+.source-note { margin: 16px 0 0; }
+.load-more { margin-top: 14px; }
+.section-title { margin: 22px 0 0; }
+.worlds-head h1 { flex: 1; white-space: nowrap; }
+@media (max-width: 819px) {
+  .worlds-head h1 { flex-basis: 100%; }
+}

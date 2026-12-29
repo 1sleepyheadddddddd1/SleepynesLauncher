@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#140d33" />
+      <stop offset="0.6" stop-color="#2e1d78" />
+      <stop offset="1" stop-color="#5a3bd6" />
+    </linearGradient>
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="222" cy="228" r="230">
+      <stop offset="0" stop-color="#d9d0ff" stop-opacity="0.6" />
+      <stop offset="1" stop-color="#d9d0ff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="moonFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#cfc6ff" />
+    </linearGradient>
+    <mask id="crescent">
+      <circle cx="222" cy="228" r="118" fill="#fff" />
+      <circle cx="282" cy="182" r="102" fill="#000" />
+    </mask>
+    <clipPath id="tile">
+      <rect x="16" y="16" width="480" height="480" rx="112" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="url(#bg)" />
+    <circle cx="222" cy="228" r="230" fill="url(#glow)" />
+
+    <g fill="#ffffff">
+      <circle cx="96" cy="96" r="4" opacity="0.9" />
+      <circle cx="402" cy="70" r="3" opacity="0.7" />
+      <circle cx="440" cy="232" r="4" opacity="0.8" />
+      <circle cx="72" cy="270" r="3" opacity="0.6" />
+      <circle cx="356" cy="282" r="2.5" opacity="0.7" />
+      <circle cx="168" cy="62" r="2.5" opacity="0.6" />
+      <!-- four-point sparkle -->
+      <path d="M64 160 l5 15 l15 5 l-15 5 l-5 15 l-5 -15 l-15 -5 l15 -5 z" opacity="0.95" />
+    </g>
+
+    <circle cx="222" cy="228" r="118" fill="url(#moonFill)" mask="url(#crescent)" />
+
+    <!-- Pixel "Z z": the sleepy part, on a 16px / 11px block grid -->
+    <g fill="#f1edff">
+      <rect x="320" y="128" width="80" height="16" />
+      <rect x="368" y="144" width="16" height="16" />
+      <rect x="352" y="160" width="16" height="16" />
+      <rect x="336" y="176" width="16" height="16" />
+      <rect x="320" y="192" width="80" height="16" />
+    </g>
+    <g fill="#f1edff" opacity="0.75">
+      <rect x="404" y="80" width="44" height="11" />
+      <rect x="426" y="91" width="11" height="11" />
+      <rect x="415" y="102" width="11" height="11" />
+      <rect x="404" y="113" width="44" height="11" />
+    </g>
+
+    <!-- Blocky hills, stepped on an 8px grid -->
+    <path fill="#1d1450" d="M0 512 L0 376 L64 376 L64 352 L128 352 L128 368 L192 368 L192 336 L256 336 L256 360 L320 360 L320 328 L384 328 L384 344 L448 344 L448 320 L512 320 L512 512 Z" />
+    <path fill="#110b33" d="M0 512 L0 416 L56 416 L56 400 L120 400 L120 424 L184 424 L184 392 L248 392 L248 408 L312 408 L312 384 L376 384 L376 416 L440 416 L440 400 L512 400 L512 512 Z" />
+    <path fill="#0a0722" d="M0 512 L0 456 L72 456 L72 440 L152 440 L152 464 L232 464 L232 448 L320 448 L320 432 L400 432 L400 456 L512 456 L512 512 Z" />
+  </g>
+
+  <rect x="18" y="18" width="476" height="476" rx="110" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="4" />
+</svg>
