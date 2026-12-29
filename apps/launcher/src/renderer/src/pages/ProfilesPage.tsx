@@ -8,7 +8,8 @@ import { ModpackModal } from '../components/mods/ImportModals';
 import Icon from '../components/Icon';
 import Switch, { SettingRow } from '../components/Switch';
 import { formatDate } from '../components/NewsModal';
-import LoaderPicker, { isLoaderAvailable, loaderAvailability, useLoaderAvailability } from '../components/LoaderPicker';
+import LoaderPicker, { isLoaderAvailable, useLoaderAvailability } from '../components/LoaderPicker';
+import { useVersionChange } from '../components/VersionChange';
 import { LOADER_LABEL } from '../loaders';
 
 const dashed = (hex: string) => hex.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5');
@@ -187,6 +188,7 @@ function NewProfileForm({ ctx, onDone }: { ctx: AppContext; onDone: () => void }
 function ProfileEditor({ ctx, profile }: { ctx: AppContext; profile: InstallProfile }) {
   const { settings, versions, mods, info, updateProfile, applySettings, goTo } = ctx;
   const [name, setName] = useState(profile.name);
+  const { changeVersion, dialog: versionDialog } = useVersionChange(ctx);
   const maxMemory = Math.max(2048, Math.floor((info.totalMemoryMb * 0.75) / 512) * 512);
   const enabled = mods.filter((m) => m.locked || (profile.mods[m.slug] ?? m.enabled)).length;
   const saveName = () => {
@@ -214,11 +216,7 @@ function ProfileEditor({ ctx, profile }: { ctx: AppContext; profile: InstallProf
         <select
           className="field-input"
           value={profile.gameVersion ?? ''}
-          onChange={async (e) => {
-            const id = e.target.value;
-            const keep = profile.loader === 'vanilla' || isLoaderAvailable(await loaderAvailability(id).catch(() => null), profile.loader);
-            void updateProfile({ gameVersion: id, loader: keep ? profile.loader : 'vanilla' });
-          }}
+          onChange={(e) => changeVersion(e.target.value)}
         >
           {versions?.versions.map((v) => (
             <option key={v.id} value={v.id}>
@@ -292,6 +290,7 @@ function ProfileEditor({ ctx, profile }: { ctx: AppContext; profile: InstallProf
         Created {profile.createdAt ? formatDate(new Date(profile.createdAt).toISOString()) : 'with the first launcher start'}
         {profile.lastPlayed ? `, last played ${formatDate(new Date(profile.lastPlayed).toISOString())}` : ''}
       </p>
+      {versionDialog}
     </section>
   );
 }
