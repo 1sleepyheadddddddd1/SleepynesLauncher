@@ -64,6 +64,8 @@ if (command === 'keygen') {
   fs.writeFileSync(path.join(releaseDir, 'update.json'), text);
   fs.writeFileSync(path.join(releaseDir, 'update.json.sig'), signature.toString('base64') + '\n');
   console.log(`Signed update ${version}:\n  release/update.json\n  release/update.json.sig\nUpload both, plus ${installerName}, to the release.`);
+  // The address signed above contains the tag: under any other one, every launcher's download fails.
+  if (repo && !arg('base')) console.log(`On GitHub, the release must have exactly the tag v${version} and be marked as the latest release.`);
 } else {
   console.log('Usage: release.mjs keygen | sign --repo owner/name [--notes "..."]');
   process.exitCode = 1;

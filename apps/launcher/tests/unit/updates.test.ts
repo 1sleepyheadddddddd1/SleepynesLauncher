@@ -252,7 +252,9 @@ describe('release script', () => {
     const { version } = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../package.json'), 'utf8'));
     fs.writeFileSync(path.join(dir, `SleepynesLauncher-Setup-${version}.exe`), crypto.randomBytes(2 * 1024 * 1024));
     const script = path.resolve(__dirname, '../../scripts/release.mjs');
-    execFileSync(process.execPath, [script, 'sign', '--repo', 'owner/repo', '--notes', 'Test notes'], { env: { ...process.env, SLEEPYNES_RELEASE_DIR: dir, SLEEPYNES_UPDATE_KEY: keyFile, SLEEPYNES_UPDATE_PUBLIC_KEY: PUB } });
+    const printed = execFileSync(process.execPath, [script, 'sign', '--repo', 'owner/repo', '--notes', 'Test notes'], { encoding: 'utf8', env: { ...process.env, SLEEPYNES_RELEASE_DIR: dir, SLEEPYNES_UPDATE_KEY: keyFile, SLEEPYNES_UPDATE_PUBLIC_KEY: PUB } });
+    // The signed address contains the tag, so a release under any other tag can't be downloaded.
+    expect(printed).toContain(`tag v${version}`);
     const feed = verifyManifest(fs.readFileSync(path.join(dir, 'update.json')), fs.readFileSync(path.join(dir, 'update.json.sig'), 'utf8'), PUB, HOSTS);
     expect(feed).toMatchObject({ version, notes: 'Test notes', downloadPage: 'https://github.com/owner/repo/releases/latest' });
     expect(feed.installer.url).toBe(`https://github.com/owner/repo/releases/download/v${version}/SleepynesLauncher-Setup-${version}.exe`);
