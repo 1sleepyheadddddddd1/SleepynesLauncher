@@ -129,9 +129,9 @@ export const IpcInvoke = {
 export type IpcInvokeChannel = keyof typeof IpcInvoke;
 
 // Fire-and-forget renderer -> main messages (no payload).
-export const IpcSend = ['window:minimize', 'window:close'] as const;
+export const IpcSend = ['window:minimize', 'window:toggleMaximize', 'window:close'] as const;
 export type IpcSendChannel = (typeof IpcSend)[number];
 
 // main -> renderer events.
-export const IpcEvents = ['auth:code', 'game:progress', 'game:log', 'game:state', 'game:exited', 'server:state', 'server:log', 'server:progress', 'settings:changed', 'mods:progress', 'bedrock:hostState', 'bedrock:hostLog', 'bedrock:hostProgress', 'updates:status'] as const;
+export const IpcEvents = ['window:maximized', 'auth:code', 'game:progress', 'game:log', 'game:state', 'game:exited', 'server:state', 'server:log', 'server:progress', 'settings:changed', 'mods:progress', 'bedrock:hostState', 'bedrock:hostLog', 'bedrock:hostProgress', 'updates:status'] as const;
 export type IpcEventChannel = (typeof IpcEvents)[number];

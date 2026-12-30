@@ -45,6 +45,7 @@ type Unsubscribe = () => void;
 export interface LauncherApi {
   info(): Promise<AppInfo>;
   minimize(): void;
+  toggleMaximize(): void;
   close(): void;
 
   getSettings(): Promise<Settings>;
@@ -149,6 +150,7 @@ export interface LauncherApi {
   installUpdate(): Promise<void>;
   openUpdatePage(): Promise<void>;
 
+  onMaximized(cb: (maximized: boolean) => void): Unsubscribe;
   onAuthCode(cb: (info: DeviceCodeInfo) => void): Unsubscribe;
   onProgress(cb: (p: Progress) => void): Unsubscribe;
   onLog(cb: (line: string) => void): Unsubscribe;

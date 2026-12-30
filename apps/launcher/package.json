@@ -26,7 +26,7 @@
     "@types/yazl": "^3.3.1",
     "@vitejs/plugin-react": "^6.1.2",
     "concurrently": "^9.2.5",
-    "electron": "45.1.0",
+    "electron": "45.8.2",
     "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
     "playwright": "^1.64.1",
@@ -44,7 +44,7 @@
   "build": {
     "appId": "dev.sleepynes.launcher",
     "productName": "SleepynesLauncher",
-    "electronVersion": "45.1.0",
+    "electronVersion": "45.8.2",
     "directories": {
       "output": "../../release",
       "buildResources": "build"

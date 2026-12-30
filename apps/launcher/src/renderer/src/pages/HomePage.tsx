@@ -5,17 +5,18 @@ import { api } from '../api';
 import { AddAccountModal } from '../components/AccountMenu';
 import { BottomBar } from '../components/FrameSlots';
 import Hotbar from '../components/Hotbar';
-import { isLoaderAvailable, loaderAvailability } from '../components/LoaderPicker';
 import NewsModal, { formatDate } from '../components/NewsModal';
 import Picture from '../components/Picture';
 import PlayButton from '../components/PlayButton';
 import ServerCard from '../components/ServerCard';
+import { useVersionChange } from '../components/VersionChange';
 import XpBar from '../components/XpBar';
 import { hotbar } from '../home/hotbar';
 import { launchView } from '../home/launch-view';
 
 export default function HomePage({ ctx }: { ctx: AppContext }) {
-  const { info, settings, profile, versions, mods, accounts, setAccounts, launch, play, updateProfile, applySettings, goTo } = ctx;
+  const { info, settings, profile, versions, mods, accounts, setAccounts, launch, play, applySettings, goTo } = ctx;
+  const { changeVersion, dialog: versionDialog } = useVersionChange(ctx);
   const [news, setNews] = useState<NewsItem[] | null>(null);
   const [newsError, setNewsError] = useState(false);
   const [openNews, setOpenNews] = useState<string | null>(null);
@@ -44,13 +45,6 @@ export default function HomePage({ ctx }: { ctx: AppContext }) {
   const busy = launch.state !== 'idle';
   const view = launchView({ state: launch.state, progress: launch.progress, hasAccount, hasVersion: Boolean(profile.gameVersion) });
   const bar = hotbar(mods, profile, modsState);
-
-  // Changing the version keeps the profile's loader when that loader exists for the new version,
-  // otherwise the profile falls back to vanilla (the change is visible in the mod label).
-  async function pickVersion(id: string) {
-    const available = profile.loader === 'vanilla' || isLoaderAvailable(await loaderAvailability(id).catch(() => null), profile.loader);
-    void updateProfile({ gameVersion: id, loader: available ? profile.loader : 'vanilla' });
-  }
 
   function onPlay() {
     if (view.action === 'play') void play();
@@ -118,7 +112,7 @@ export default function HomePage({ ctx }: { ctx: AppContext }) {
                 </option>
               ))}
             </select>
-            <select className="picker" aria-label="Minecraft version" value={profile.gameVersion ?? ''} disabled={busy || !versions} onChange={(e) => void pickVersion(e.target.value)}>
+            <select className="picker" aria-label="Minecraft version" value={profile.gameVersion ?? ''} disabled={busy || !versions} onChange={(e) => changeVersion(e.target.value)}>
               {!versions && <option value={profile.gameVersion ?? ''}>{profile.gameVersion ?? 'Loading…'}</option>}
               {versions?.versions.map((v) => (
                 <option key={v.id} value={v.id}>
@@ -150,6 +144,7 @@ export default function HomePage({ ctx }: { ctx: AppContext }) {
         </div>
       </BottomBar>
 
+      {versionDialog}
       {signingIn && <AddAccountModal accounts={accounts} setAccounts={setAccounts} msConfigured={info.msConfigured} onClose={() => setSigningIn(false)} />}
       {openNews && <NewsModal id={openNews} onClose={() => setOpenNews(null)} />}
     </div>

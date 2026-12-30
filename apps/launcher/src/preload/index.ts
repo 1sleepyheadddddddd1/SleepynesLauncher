@@ -19,6 +19,7 @@ const subscribe = (channel: IpcEventChannel) => (callback: (payload: unknown) =>
 contextBridge.exposeInMainWorld('launcher', {
   info: invoke('app:info'),
   minimize: send('window:minimize'),
+  toggleMaximize: send('window:toggleMaximize'),
   close: send('window:close'),
 
   getSettings: invoke('settings:get'),
@@ -116,6 +117,7 @@ contextBridge.exposeInMainWorld('launcher', {
   installUpdate: invoke('updates:install'),
   openUpdatePage: invoke('updates:openPage'),
 
+  onMaximized: subscribe('window:maximized'),
   onAuthCode: subscribe('auth:code'),
   onProgress: subscribe('game:progress'),
   onLog: subscribe('game:log'),
